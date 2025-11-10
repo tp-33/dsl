@@ -1,0 +1,41 @@
+# Practical 10: Student Record Management (Add, Display, Search, Sort)
+
+class Student:
+    def __init__(self, roll, name, marks):
+        self.roll = roll
+        self.name = name
+        self.marks = marks
+
+students = []
+
+def add():
+    roll = int(input("Roll: "))
+    name = input("Name: ")
+    marks = float(input("Marks: "))
+    students.append(Student(roll, name, marks))
+
+def display():
+    for s in students:
+        print(s.roll, s.name, s.marks)
+
+def search():
+    r = int(input("Enter Roll to Search: "))
+    for s in students:
+        if s.roll == r:
+            print("Found:", s.name, s.marks)
+            return
+    print("Not found")
+
+def sort_records():
+    students.sort(key=lambda x: x.marks)
+    print("Sorted by Marks:")
+    display()
+
+while True:
+    print("\n1.Add 2.Display 3.Search 4.Sort 5.Exit")
+    ch = int(input("Enter choice: "))
+    if ch==1: add()
+    elif ch==2: display()
+    elif ch==3: search()
+    elif ch==4: sort_records()
+    elif ch==5: break

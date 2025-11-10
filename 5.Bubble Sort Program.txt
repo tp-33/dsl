@@ -1,0 +1,18 @@
+
+
+# List of employee salaries
+salaries = [25000, 40000, 18000, 32000, 50000, 60000]
+
+n = len(salaries)
+
+# Bubble sort logic (ascending order)
+for i in range(n - 1):
+    for j in range(n - i - 1):
+        if salaries[j] > salaries[j + 1]:
+            # Swap values
+            salaries[j], salaries[j + 1] = salaries[j + 1], salaries[j]
+
+print("Salaries sorted in ascending order:", salaries)
+
+# Display top 5 highest salaries
+print("Top 5 highest salaries:", salaries[-5:])

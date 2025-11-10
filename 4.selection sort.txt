@@ -1,0 +1,19 @@
+
+
+# List of employee salaries
+salaries = [25000, 40000, 18000, 32000, 50000, 60000]
+
+n = len(salaries)
+
+# Selection sort logic (ascending order)
+for i in range(n):
+    min_index = i
+    for j in range(i + 1, n):
+        if salaries[j] < salaries[min_index]:
+            min_index = j
+    salaries[i], salaries[min_index] = salaries[min_index], salaries[i]
+
+print("Salaries sorted in ascending order:", salaries)
+
+# Display top 5 highest salaries
+print("Top 5 highest salaries:", salaries[-5:])

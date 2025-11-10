@@ -1,0 +1,29 @@
+// Practical 7: Event Processing using Queue
+#include <iostream>
+#include <queue>
+#include <string>
+using namespace std;
+
+int main() {
+    queue<string> q;
+    int ch; string e;
+
+    do {
+        cout<<"\n1.Add Event 2.Process Event 3.Display 4.Cancel Event 5.Exit\nEnter choice: ";
+        cin>>ch;
+        if(ch==1){
+            cout<<"Enter event name: "; cin>>e;
+            q.push(e);
+        } else if(ch==2){
+            if(!q.empty()){ cout<<"Processing: "<<q.front()<<endl; q.pop(); }
+            else cout<<"No events.\n";
+        } else if(ch==3){
+            queue<string> temp=q;
+            cout<<"Pending: ";
+            while(!temp.empty()){ cout<<temp.front()<<" "; temp.pop(); }
+            cout<<endl;
+        } else if(ch==4){
+            cout<<"Cancel not directly supported in std::queue.\n";
+        }
+    }while(ch!=5);
+}

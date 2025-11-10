@@ -1,0 +1,33 @@
+undo = []
+redo = []
+doc = ""
+
+while True:
+    print("\n1.Make Change  2.Undo  3.Redo  4.Show  5.Exit")
+    ch = int(input("Enter choice: "))
+
+    if ch == 1:
+        change = input("Enter text to add: ")
+        undo.append(doc)
+        doc += change
+        redo.clear()
+    elif ch == 2:
+        if undo:
+            redo.append(doc)
+            doc = undo.pop()
+            print("Undo done!")
+        else:
+            print("Nothing to undo!")
+    elif ch == 3:
+        if redo:
+            undo.append(doc)
+            doc = redo.pop()
+            print("Redo done!")
+        else:
+            print("Nothing to redo!")
+    elif ch == 4:
+        print("Document:", doc)
+    elif ch == 5:
+        break
+    else:
+        print("Invalid choice!")

@@ -1,0 +1,37 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n = 4; // number of cities
+    int graph[4][4] = {
+        {0, 1, 1, 0},
+        {1, 0, 0, 1},
+        {1, 0, 0, 1},
+        {0, 1, 1, 0}
+    };
+
+    cout << "\nAdjacency Matrix:\n";
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < n; j++)
+            cout << graph[i][j] << " ";
+        cout << endl;
+    }
+
+    // Simple connectivity check
+    bool connected = true;
+    for (int i = 0; i < n; i++) {
+        bool hasEdge = false;
+        for (int j = 0; j < n; j++)
+            if (graph[i][j] == 1)
+                hasEdge = true;
+        if (!hasEdge)
+            connected = false;
+    }
+
+    if (connected)
+        cout << "Graph is Connected.\n";
+    else
+        cout << "Graph is NOT Connected.\n";
+
+    return 0;
+}

@@ -1,0 +1,27 @@
+# Simple Binary Search Program
+
+# List of customer IDs (must be sorted)
+customers = [101, 205, 309, 412, 578]
+
+search_id = int(input("Enter customer ID to search: "))
+
+# Binary Search logic
+low = 0
+high = len(customers) - 1
+found = False
+
+while low <= high:
+    mid = (low + high) // 2
+    if customers[mid] == search_id:
+        found = True
+        break
+    elif customers[mid] < search_id:
+        low = mid + 1
+    else:
+        high = mid - 1
+
+# Display result
+if found:
+    print("Customer ID found in the list!")
+else:
+    print("Customer ID not found.")
