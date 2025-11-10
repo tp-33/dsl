@@ -1,0 +1,20 @@
+# Simple Linear Search Program
+
+# List of customer account IDs
+customers = [101, 205, 309, 412, 578]
+
+# Ask user for ID to search
+search_id = int(input("Enter customer ID to search: "))
+
+# Linear Search logic
+found = False
+for id in customers:
+    if id == search_id:
+        found = True
+        break
+
+# Display result
+if found:
+    print("Customer ID found in the list!")
+else:
+    print("Customer ID not found.")
