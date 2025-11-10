@@ -1,0 +1,14 @@
+# Library Borrow Record Management
+
+books = {'BookA': 5, 'BookB': 0, 'BookC': 10, 'BookD': 3}
+borrow_counts = [5, 0, 10, 3]
+
+avg_borrow = sum(borrow_counts) / len(borrow_counts)
+most_borrowed = max(books, key=books.get)
+least_borrowed = min(books, key=books.get)
+no_borrow = sum(1 for b in borrow_counts if b == 0)
+
+print("Average books borrowed:", avg_borrow)
+print("Most borrowed book:", most_borrowed)
+print("Least borrowed book:", least_borrowed)
+print("Members with 0 borrow:", no_borrow)
